@@ -23,7 +23,7 @@ If you want to be explicit, just mention the topic in your message:
 
 Skills teach the AI agent how to perform specialised tasks in this repo. The agent picks them up automatically based on context — you can also reference them explicitly in chat.
 
-> The monorepo task runner is **Turborepo + pnpm** (`pnpm turbo run`, `pnpm --filter`). Do **not** run `nx` / `nx affected`. `.claude/settings.json` still enables `nx@nx-claude-plugins` as leftover — ignore those Nx skills for commands. The Copilot copies of them live in `.github/skills/`. Figma plugin stays.
+> The monorepo task runner is **Turborepo + pnpm** (`pnpm turbo run`, `pnpm --filter`). Do **not** run `nx` / `nx affected`. `.claude/settings.json` still enables `nx@nx-claude-plugins` as leftover — ignore those Nx skills for commands. Figma plugin stays.
 
 ## Available skills
 

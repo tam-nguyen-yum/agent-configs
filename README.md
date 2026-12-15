@@ -43,7 +43,7 @@ cd ~/projects/byte-helium
 agent-configs byte-helium
 ```
 
-This symlinks everything inside `<configs-root>/byte-helium` (`.claude`, `.cursor`, `.github`) into the current directory. The configs root is the directory that contains `agent-configs.sh`, unless `AGENT_CONFIGS_DIR` is set. An entry that already exists is skipped — pass `-f` / `--force` to replace it:
+This symlinks everything inside `<configs-root>/byte-helium` (`.claude`, `.cursor`) into the current directory. The configs root is the directory that contains `agent-configs.sh`, unless `AGENT_CONFIGS_DIR` is set. An entry that already exists is skipped — pass `-f` / `--force` to replace it:
 
 ```sh
 agent-configs -f byte-helium
@@ -58,11 +58,10 @@ Linked projects symlink into this working tree, so edits are live — test by ru
 ```
 <project-name>/
 ├── .claude/     # settings, MEMORY.md, skills -> ../.cursor/skills
-├── .cursor/     # agents, commands, mcp.json, skills
-└── .github/     # agents, prompts, skills
+└── .cursor/     # agents, commands, mcp.json, skills
 ```
 
 - Skills: one directory per skill at `<tool>/skills/<name>/SKILL.md`, frontmatter `name` matching the directory, `description` stating when it triggers.
-- Shared Claude Code + Cursor skills go in `.cursor/skills/` (`.claude/skills` symlinks to it). `.github/skills/` is Copilot-only.
+- Shared Claude Code + Cursor skills go in `.cursor/skills/` (`.claude/skills` symlinks to it).
 - Keep skill index READMEs in sync, e.g. [byte-helium/.cursor/skills/README.md](byte-helium/.cursor/skills/README.md).
 - No secrets or machine-specific absolute paths.
