@@ -274,6 +274,21 @@ const sorted = useMemo(() => [...items].sort((a, b) => a.price - b.price), [item
 export const MyList = memo(({ items }) => <List items={items} />)
 ```
 
+## Before you write new code
+
+Before you write a new function, hook, component or saga, search for the event, API
+call, field or base component it will use. Don't search only by name: a copy usually
+has a different name from the original. Open the closest match.
+
+- **It fits:** use it.
+- **It needs a small option:** add the option if only this brand uses it. If other
+  brands use it too, stop and ask the user.
+- **It does not fit:** write the new one. Say in the MR description which original you
+  checked and why it doesn't fit.
+
+A few similar lines are fine. A repeated price calculation, tracking event or API call
+is not.
+
 ## Testing
 
 ### Components & modules
