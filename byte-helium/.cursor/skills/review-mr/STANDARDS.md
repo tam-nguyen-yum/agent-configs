@@ -17,10 +17,10 @@ Run this pass first. It needs the ticket (SKILL.md, step 1).
 - A simpler shape fixes the same ticket → `[SUGGESTION]`. Show it in a few lines of code, and say what it gives up, if anything. Only suggest it after reading the callers and checking it still handles the cases the MR's specs cover.
 - `[CRITICAL]` only when the extra part changes behaviour for another brand or screen.
 
-**Already exists.** For each new exported function, hook, component, saga, selector or helper in the diff, search before grading. Search by name and by a word for what it does:
+**Already exists.** For each new exported function, hook, component, saga, selector or helper in the diff, search before grading. Search three ways: by name, by a word for what it does, and by what it uses (the event, API call, field or base component). A copy usually has a different name from the original, so don't stop at the name:
 
 ```bash
-grep -rlE "<name>|<what it does>" byte-storefronts/*/src tools apps --include='*.ts' --include='*.tsx' | grep -v '\.spec\.'
+grep -rlE "<name>|<what it does>|<event, API call or field it uses>" byte-storefronts/*/src tools apps --include='*.ts' --include='*.tsx' | grep -v '\.spec\.'
 ```
 
 Also check platform built-ins, the package's own dependencies and the `catalog:` in `pnpm-workspace.yaml`.

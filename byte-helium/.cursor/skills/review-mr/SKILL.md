@@ -99,8 +99,35 @@ Order:
 
 1. **Design pass first** (STANDARDS.md, "Design"). Before reading the diff in detail, write one line for yourself: the smallest change that would fix the ticket. Then compare the diff with that line.
 2. **Description pass.** Check each claim in the description against the code (STANDARDS.md, "Description claims").
-3. Then the other sections.
-4. **Prove it.** Check every `[CRITICAL]` before reporting it.
+3. **Screen pass**, only when the MR changes what the customer sees (see below).
+4. Then the other sections.
+5. **Prove it.** Check every `[CRITICAL]` before reporting it.
+
+### Screen pass
+
+Do this when the MR changes what the customer sees: layout, text, images, colours, a dialog. Skip it for other MRs.
+
+**Web.** Open the preview for each brand the MR changes:
+
+`https://<branch-slug>.<app>.feature.staging.helium.yumconnect.dev`
+
+`<app>` is `kfc-au`, `kfc-ca`, `tb-uk`, `tb-ca` or `tb-au`. `<branch-slug>` is the branch name in lower case, with every character that is not a letter or number changed to `-`, cut to 63 characters.
+
+1. Check that the preview is the latest push. The first line of `/version.txt` is a merge commit, and the MR head must be one of its parents:
+
+   ```bash
+   glab api "projects/:id/repository/commits/<sha from version.txt>" 2>/dev/null | jq .parent_ids
+   ```
+
+2. Open the changed screen in the browser tool at phone width (390px), then at desktop width.
+3. Try long text (a long address or product name) and the empty state.
+4. If the ticket or MR links to Figma, compare position, spacing, font and colour with it.
+
+Only look. The preview uses staging services, so do not sign up, place an order or change an account.
+
+**Native.** There is no preview. Look for iOS and Android screenshots in the MR description. Do not build the app.
+
+If there is no preview, it is an older push, or the screen can't be reached, do not press a CI button or run the app locally. Write "Screen not checked" in the summary and list the screens the user should look at, or the screenshots to ask the author for.
 
 ### Prove it
 
@@ -125,6 +152,8 @@ Each `[CRITICAL]` carries a **Checked** line that says how it was checked. Pick 
   Reverting the whole file does not show that a new condition is tested. For one condition, read the spec: the helper's default for that argument, and whether any case overrides it. See STANDARDS.md, "New condition".
 
 - **Read** — no such checkout. Follow the path at the MR head with `git show` / `git grep`: name the caller, the input that breaks, and the line that gives the wrong result.
+
+- **Looked** — the preview shows the problem. Name the URL, the width and what was on the screen.
 
 Do not create a worktree, switch branches or run `pnpm install` to prove a finding.
 
@@ -161,7 +190,7 @@ Required:
   - Design finding: `| | This MR | Simpler |` — rows such as New files, New concepts, Callers, Existing code it repeats. Put the simpler shape in **Fix** as a few lines of code.
 - **Where** — file/lines **changed by this MR**, 3–8 line snippet in ` ```start:end:path ` format. Verify against `git diff origin/main...origin/<branch> -- <path>` (or `...HEAD` when local-only). Line numbers alone are not enough. Findings about the MR title or description quote the field instead of a code snippet.
 
-- **Checked** — required on `[CRITICAL]`, one line: `ran <spec path>: <result>`, `reverted <source file>: spec still passes`, `read <caller path>: <what it showed>`, or `not verified`.
+- **Checked** — required on `[CRITICAL]`, one line: `ran <spec path>: <result>`, `reverted <source file>: spec still passes`, `read <caller path>: <what it showed>`, `looked at <preview URL> at <width>: <what it showed>`, or `not verified`.
 
 After the table, at most 1–2 short lines (scope, a test that locks it). Do not rewrite the table as prose.
 
@@ -200,7 +229,7 @@ Nitpicks and praise: one line each, with a path.
   }
 ```
 
-- **Checked:** <ran | reverted | read | not verified> — <one line>
+- **Checked:** <ran | reverted | read | looked | not verified> — <one line>
 
 **[SUGGESTION] <short title>**
 
