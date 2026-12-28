@@ -31,6 +31,7 @@ Skills teach the AI agent how to perform specialised tasks in this repo. The age
 |---|---|---|
 | `react-web` | Working in `byte-storefronts/*-web*`, `apps/*-web-app*`, or user mentions web app / browser | Guides React web screens, modules, DSC components, routing, and tests |
 | `react-native` | Working in `byte-storefronts/*-native*`, `apps/*-native-app*`, or user mentions React Native / Expo / mobile | Guides React Native (iOS/Android) screens, modules, DSC components, navigation, and tests |
+| `react-native-best-practices` | Slow or janky native screens, slow startup, memory leaks, app size | Callstack's React Native performance guide, with byte-helium rules at the top; pair with `react-native` |
 | `kfc-web` | Working on KFC-specific flows in `byte-storefronts/brand-kfc/` or `apps/kfc-{au,ca}-*` (occasion dialog, location flow, cart page) — web and native | Documents KFC brand UI patterns, query-param-driven location modals, the `/cart` page, and the re-localization flow |
 | `product-debug` | User debugs modifier prices, weights, `isDefault` flags, or cart hydration issues | Maps the product/modifier domain (legacy vs new product page, brand customisers, selectors) and provides a regression matrix |
 | `review-mr` | User asks to review an MR/PR, pastes an MR URL or number, or says "review changes from \<branch\>" | Fetches the GitLab MR with `glab` and reports findings in chat (never posts): architecture, brand-vs-core, leftover wiring — see `review-mr/STANDARDS.md` |
@@ -52,7 +53,7 @@ Skills teach the AI agent how to perform specialised tasks in this repo. The age
 | **Navigation** | `useNavigate()` — React Router | `useAppNavigation()` — React Navigation |
 | **Styling** | `sx` prop + `themeTokens` | `StyleSheet.create` + `themeTokens` |
 | **Unit testing** | `@testing-library/react` | `@testing-library/react-native` |
-| **E2E testing** | Cypress | Maestro |
+| **E2E testing** | Playwright | Maestro |
 | **Platform** | Browser | iOS + Android (via Expo SDK) |
 
 > These two stacks share **only** platform-agnostic packages like `@byte-storefronts/core` (Redux store, sagas, selectors) and `@byte-storefronts/types`. Never import web libs in native code or vice versa.

@@ -4,18 +4,19 @@
 
 Prefix: `https://raw.githubusercontent.com/expo/skills/main/plugins/expo/skills/`
 
-- `building-native-ui/SKILL.md`
-- `expo-api-routes/SKILL.md`
-- `expo-cicd-workflows/SKILL.md`
-- `expo-deployment/SKILL.md`
+- `eas-app-stores/SKILL.md`
+- `eas-hosting/SKILL.md`
+- `eas-workflows/SKILL.md`
+- `expo-animation/SKILL.md`
+- `expo-data-fetching/SKILL.md`
+- `expo-design-system/SKILL.md`
 - `expo-dev-client/SKILL.md`
+- `expo-dom/SKILL.md`
 - `expo-module/SKILL.md`
-- `expo-tailwind-setup/SKILL.md`
-- `expo-ui-jetpack-compose/SKILL.md`
-- `expo-ui-swift-ui/SKILL.md`
-- `native-data-fetching/SKILL.md`
-- `upgrading-expo/SKILL.md`
-- `use-dom/SKILL.md`
+- `expo-native-ui/SKILL.md`
+- `expo-router/SKILL.md`
+- `expo-ui/SKILL.md`
+- `expo-upgrade/SKILL.md`
 
 Repository: [https://github.com/expo/skills](https://github.com/expo/skills)
 
@@ -23,8 +24,8 @@ Repository: [https://github.com/expo/skills](https://github.com/expo/skills)
 
 Pick a topic, open the matching raw `SKILL.md` from the list above, and check that the agent’s guidance matches that file (Expo’s wording and steps). Example prompts:
 
-- How do I build a UI with Expo Router? → read `building-native-ui/SKILL.md`
-- How do I deploy with EAS? → read `expo-deployment/SKILL.md`
+- How do I build a UI with Expo Router? → read `expo-router/SKILL.md`
+- How do I deploy with EAS? → read `eas-app-stores/SKILL.md`
 
 ## Optional: Remote Rule
 

@@ -6,11 +6,11 @@ description: Write and run Maestro flows against byte-helium native apps, and kn
 # Maestro — byte-helium
 
 Maestro is the repo's native E2E tool. Flows live under
-`apps/<app>-native-app-e2e/maestro/` for `kfc-au`, `kfc-ca`, `tb-au`, and
-`tb-uk`. There is no `tb-ca-native-app-e2e`. BrowserStack Maestro lanes exist
+`apps/<app>-native-app-e2e/maestro/` for `kfc-au`, `kfc-ca`, `tb-au`, `tb-ca`,
+and `tb-uk`. BrowserStack Maestro lanes exist
 under `tools/ci/` as an **opt-in** MR gate — local runs are still the default
 signal. Package scripts default to **staging** bundle IDs
-(`com.bytestorefronts.<brand>.<market>.staging`); a local `BUILD_TYPE=local`
+(`com.bytestorefronts.<brand>.<market>.staging`; TB CA uses `tb.canada`); a local `BUILD_TYPE=local`
 dev-client install is `.preview`.
 
 ## Read this before proposing Maestro for a gesture

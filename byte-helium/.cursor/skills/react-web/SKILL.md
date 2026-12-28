@@ -315,6 +315,14 @@ describe('useMyHook', () => {
 })
 ```
 
+### Check that a new test can fail
+
+After you write a test for a change, undo the change for a moment and run that spec.
+The new test must fail. Then put the change back and run it again.
+
+A test that only checks something is absent (`not.toHaveBeenCalled`,
+`not.toHaveProperty`) must first show the case where it is present.
+
 ### Run tests
 
 Scope jest to the spec files you changed — never to a whole package:
@@ -338,13 +346,13 @@ down.
 loads every spec file to enumerate test names. Always pass `--maxWorkers`
 explicitly for scoped local runs (repo default is `JEST_MAX_WORKERS` or `50%`).
 
-### E2E (Cypress)
+### E2E (Playwright)
 
 ```bash
-pnpm --filter @byte-helium/kfc-au-web-app-e2e e2e:ci
+pnpm --filter @byte-helium/kfc-au-web-app-e2e run e2e:smoke
 ```
 
-Always add `data-testid` on interactive elements so Cypress can target them reliably. (E2E can be left to CI.)
+Always add `data-testid` on interactive elements so Playwright can target them reliably. (E2E can be left to CI.)
 
 ## Accessibility checklist
 

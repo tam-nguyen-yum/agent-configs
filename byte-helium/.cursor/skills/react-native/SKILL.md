@@ -29,7 +29,7 @@ Every internal import uses the **`@byte-storefronts/*`** scope — there is no `
 | Brand overrides | `byte-storefronts/brand-[kfc\|tb]/src/modules/` (native entry `index.native.ts`, exported as `nativeModules`) |
 | Module prop types | `byte-storefronts/types/src/modules/` |
 
-Native apps under `apps/`: `kfc-au-native-app`, `kfc-ca-native-app`, `tb-au-native-app`, `tb-ca-native-app`, `tb-uk-native-app`. Matching `*-e2e` projects exist for all except **tb-ca**. App package names use the `@byte-helium/*` scope (e.g. `@byte-helium/tb-uk-native-app`). Start Metro: `pnpm --filter @byte-helium/<app> start`.
+Native apps under `apps/`: `kfc-au-native-app`, `kfc-ca-native-app`, `tb-au-native-app`, `tb-ca-native-app`, `tb-uk-native-app`. Each has a matching `*-e2e` project. App package names use the `@byte-helium/*` scope (e.g. `@byte-helium/tb-uk-native-app`). Start Metro: `pnpm --filter @byte-helium/<app> start`.
 
 ## Where new code goes
 
@@ -406,6 +406,14 @@ describe('useMyFeature', () => {
 })
 ```
 
+### Check that a new test can fail
+
+After you write a test for a change, undo the change for a moment and run that spec.
+The new test must fail. Then put the change back and run it again.
+
+A test that only checks something is absent (`not.toHaveBeenCalled`,
+`not.toHaveProperty`) must first show the case where it is present.
+
 ### Run tests
 
 Scope jest to the spec files you changed — never to a whole package:
@@ -444,7 +452,7 @@ present "tests pass" as confidence the feature works.
 
 ### E2E (Maestro)
 
-Maestro smoke flows live under `apps/<app>-native-app-e2e/maestro/` (`kfc-au`, `kfc-ca`, `tb-au`, `tb-uk` — there is no `tb-ca-native-app-e2e`). After native app or shared native changes, run the relevant smoke flow locally when practical (E2E can otherwise be left to CI).
+Maestro smoke flows live under `apps/<app>-native-app-e2e/maestro/` (`kfc-au`, `kfc-ca`, `tb-au`, `tb-ca`, `tb-uk`). After native app or shared native changes, run the relevant smoke flow locally when practical (E2E can otherwise be left to CI).
 
 Maestro handles taps and scrolls. It **cannot** drag-and-hold, and its
 synthesised swipes may not activate custom RNGH `Pan` recognizers — check the

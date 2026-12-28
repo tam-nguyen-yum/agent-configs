@@ -9,7 +9,7 @@ description: Applies Expo team official agent guidance from expo/skills (Expo Ro
 
 - For **this monorepo’s** patterns (modules, DSC, Redux, market overrides), follow the project **`react-native`** skill first.
 - Use **this skill** when the task is **Expo/EAS platform** behavior: Router, EAS CLI, credentials, workflows, store submission, SDK upgrades, NativeWind setup, etc.
-- byte-helium native apps are on **Expo SDK 54** (`expo` `^54` in the native app manifests). Prefer the current upstream skill over any older SDK notes.
+- byte-helium native apps are on **Expo SDK 58**. The version lives in the `catalog:` of `pnpm-workspace.yaml`, so check there first. Prefer the current upstream skill over any older SDK notes.
 
 ## Primary workflow (no Remote Rule required)
 
@@ -17,7 +17,7 @@ Cursor’s **Remote Rule (GitHub)** flow is optional. If **Done** stays disabled
 
 ## Optional: Cursor Remote Rule (GitHub)
 
-Expo’s README suggests: Settings → **Rules & Commands** → **Project Rules** → **Add Rule** → **Remote Rule (GitHub)** → `https://github.com/expo/skills.git`.
+Older way, no longer in Expo’s README: Settings → **Rules & Commands** → **Project Rules** → **Add Rule** → **Remote Rule (GitHub)** → `https://github.com/expo/skills.git`.
 
 If **Done** is greyed out, common causes include: Cursor version without full GitHub rule support, GitHub not connected in Cursor, org policy blocking remote rules, or the UI requiring a specific URL shape (try the repo URL without `.git`). This project does **not** depend on that working—the raw-URL workflow above is enough.
 
@@ -29,18 +29,19 @@ Base path (replace `<skill>`):
 
 | Topic | `<skill>` |
 |-------|-----------|
-| Expo Router UI, navigation, styling, animations, native UI patterns | `building-native-ui` |
-| API routes + EAS Hosting | `expo-api-routes` |
-| EAS Workflow YAML / CI-CD | `expo-cicd-workflows` |
-| App Store, Play Store, EAS Build/Submit, web hosting | `expo-deployment` |
+| Screen styling, native controls, native UI patterns | `expo-native-ui` |
+| Expo Router routes and navigation | `expo-router` |
+| Animations | `expo-animation` |
+| API routes, web hosting, EAS Hosting | `eas-hosting` |
+| EAS Workflow YAML / CI-CD | `eas-workflows` |
+| App Store, Play Store, EAS Build/Submit | `eas-app-stores` |
 | Dev builds, TestFlight dev client, `expo-dev-client` | `expo-dev-client` |
 | Local Expo modules / native modules | `expo-module` |
-| Tailwind v4 + NativeWind v5 | `expo-tailwind-setup` |
-| Jetpack Compose in Expo | `expo-ui-jetpack-compose` |
-| SwiftUI in Expo | `expo-ui-swift-ui` |
-| Fetching, caching, offline, Router loaders | `native-data-fetching` |
-| SDK upgrade, deprecations, dependency fixes | `upgrading-expo` |
-| DOM components / web code in native | `use-dom` |
+| Theme, design tokens, Tailwind / NativeWind | `expo-design-system` |
+| SwiftUI and Jetpack Compose in Expo | `expo-ui` |
+| Fetching, caching, offline, Router loaders | `expo-data-fetching` |
+| SDK upgrade, deprecations, dependency fixes | `expo-upgrade` |
+| DOM components / web code in native | `expo-dom` |
 
 ## Referenced files under an upstream skill
 
@@ -50,7 +51,7 @@ If `SKILL.md` points to `./references/...` or `./scripts/...`, resolve under the
 
 ## Other install paths (not Cursor-native)
 
-- **Claude Code:** `/plugin marketplace add expo/skills` then `/plugin install expo` (see [expo/skills README](https://github.com/expo/skills/blob/main/README.md)).
+- **Claude Code:** `claude plugin install expo@claude-plugins-official` (see [expo/skills README](https://github.com/expo/skills/blob/main/README.md)).
 - **Generic:** `bunx skills add expo/skills` (extracts skills for manual upgrades).
 
 ## License
